@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>高中生生存系统检测</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="pixel-sky" aria-hidden="true"></div>
+    <main class="app-shell">
+      <section id="home" class="screen home-screen active">
+        <div class="topbar">
+          <span class="badge">V8 RESULT BUILD</span>
+          <span class="badge muted">16 QUESTIONS</span>
+        </div>
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1>高中生生存系统检测</h1>
+            <p class="subtitle">测测你的学习系统到底是什么版本</p>
+            <p class="lead">
+              你不是摆烂，你可能只是系统运行方式比较抽象。
+              有人靠DDL活着，有人靠胜负欲活着，有人靠惯性活着，还有人靠一口气硬撑着。
+            </p>
+            <div class="start-quest" aria-label="准备开始通关">
+              <div class="quest-map">
+                <span class="quest-player"></span>
+                <span class="quest-gate"></span>
+                <span class="quest-coin c1"></span>
+                <span class="quest-coin c2"></span>
+                <span class="quest-coin c3"></span>
+              </div>
+              <div class="quest-hud">
+                <strong>READY?</strong>
+                <span>生存系统加载中</span>
+                <i></i>
+              </div>
+            </div>
+            <button id="startBtn" class="pixel-btn primary">开始检测我的系统版本</button>
+            <p class="disclaimer">本测试仅供娱乐，不作心理诊断。如有雷同，说明大家都挺不容易。</p>
+          </div>
+          <div class="pixel-board" aria-label="像素校园系统面板">
+            <div class="sun"></div>
+            <div class="cloud c1"></div>
+            <div class="cloud c2"></div>
+            <div class="mountains"></div>
+            <div class="school">
+              <div class="roof"></div>
+              <div class="tower"></div>
+              <div class="body"></div>
+              <div class="door"></div>
+              <div class="windows"></div>
+            </div>
+            <div class="desk">
+              <div class="paper"></div>
+              <div class="pencil"></div>
+            </div>
+            <div class="status-window">
+              <span>SYSTEM</span>
+              <strong>RUNNING...</strong>
+              <i></i>
+            </div>
+            <div id="boardCharacters" class="board-characters" aria-hidden="true"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="quiz" class="screen quiz-screen" aria-live="polite">
+        <div class="quiz-header">
+          <button id="backBtn" class="icon-btn" title="上一题" aria-label="上一题">←</button>
+          <div class="progress-wrap">
+            <div class="progress-text"><span id="questionIndex">第 1 / 16 题</span><span id="progressPercent">6%</span></div>
+            <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+          </div>
+        </div>
+        <article class="question-card">
+          <h2 id="questionTitle"></h2>
+          <div id="options" class="options"></div>
+        </article>
+        <div class="quiz-footer">
+          <p id="randomTip" class="tip"></p>
+          <button id="nextBtn" class="pixel-btn secondary">下一题</button>
+        </div>
+      </section>
+
+      <section id="loading" class="screen loading-screen">
+        <div class="loading-box">
+          <div class="scanner">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <h2>正在检测你的校园生存系统...</h2>
+          <p id="loadingLine">读取作业残留、错题缓存与电量状态</p>
+          <div class="loading-bar"><div></div></div>
+        </div>
+      </section>
+
+      <section id="result" class="screen result-screen">
+        <div class="result-layout">
+          <aside class="result-badge">
+            <p>你的生存系统是</p>
+            <h2 id="resultName"></h2>
+            <span id="resultVersion"></span>
+            <div id="resultAvatar" class="result-avatar-wrap" aria-label="人格像素IP"></div>
+            <div id="systemCard" class="system-card">
+              <span>运行状态</span>
+              <strong id="runState"></strong>
+              <i id="dangerBar"></i>
+            </div>
+          </aside>
+          <article class="result-content">
+            <p id="mixedNote" class="mixed-note hidden">混合倾向：你的系统分数过于接近，结果来自最终并列随机分配。</p>
+            <p id="oneLine" class="one-line"></p>
+            <div class="info-grid">
+              <section><h3>状态解读</h3><p id="desc"></p></section>
+              <section><h3>典型表现</h3><p id="typical"></p></section>
+              <section><h3>优势</h3><p id="strength"></p></section>
+              <section><h3>风险</h3><p id="risk"></p></section>
+              <section><h3>生存建议</h3><p id="advice"></p></section>
+              <section class="geo-section"><h3>地理彩蛋</h3><div id="geoIcon" class="geo-icon" aria-hidden="true"></div><p id="geo"></p></section>
+            </div>
+            <div class="actions">
+              <button id="posterBtn" class="pixel-btn primary">生成海报</button>
+              <button id="retryBtn" class="pixel-btn secondary">再测一次</button>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <div id="posterModal" class="poster-modal hidden" role="dialog" aria-modal="true" aria-labelledby="posterTitle">
+      <div class="poster-panel">
+        <div class="poster-head">
+          <h2 id="posterTitle">高中生生存系统检测报告</h2>
+          <button id="closePoster" class="icon-btn" title="关闭" aria-label="关闭">×</button>
+        </div>
+        <canvas id="posterCanvas" width="1080" height="1920"></canvas>
+        <div class="poster-actions">
+          <button id="downloadPoster" class="pixel-btn primary">下载海报</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
